@@ -91,10 +91,7 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
 
-Targets gerados:
-
-- `build/lua_jit_tests` - suite de testes (63 testes)
-- `build/lua_jit_bench` - harness de benchmark
+Target gerado: `build/lua_jit_bench`
 
 ## Testes
 
@@ -114,6 +111,8 @@ A suite cobre:
 - Testes de unidade para cada componente
 - Testes de corretude real: execucao do codigo x86-64 gerado via inline assembly, verificando valores nos registradores XMM
 - Testes de propriedades (invariantes universais): politica W^X, alinhamento de pagina, idempotencia do cache, equivalencia JIT-interpretador, preservacao de ABI
+
+Os testes estao disponíveis no repositorio de desenvolvimento.
 
 ## Benchmark
 

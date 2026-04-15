@@ -1,7 +1,6 @@
 #include "gerador_codigo.h"
 #include <cstring>
 #include <cmath>
-#include <functional>
 
 extern "C" {
 #include "lopcodes.h"
