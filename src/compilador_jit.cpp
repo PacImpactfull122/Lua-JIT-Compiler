@@ -1,7 +1,6 @@
 #include "compilador_jit.h"
 
 #include <cstdio>
-#include <cstring>
 
 extern "C" {
 #include "lobject.h"

@@ -120,7 +120,13 @@ Os testes estao disponíveis no repositorio de desenvolvimento.
 ./build/lua_jit_bench
 ```
 
-O benchmark atual usa funcoes C++ como proxy para os casos de teste, pois a integracao completa com lua_State ainda esta em desenvolvimento.
+O benchmark mede o tempo de execucao de tres casos usando funcoes C++ como proxy. A integracao completa do JIT com lua_State para medir speedup real contra o interpretador Lua esta em desenvolvimento.
+
+Casos medidos:
+
+- Loop numerico com 100 milhoes de iteracoes
+- Fibonacci iterativo ate n=40
+- Multiplicacao de matrizes 100x100
 
 ## Tratamento de erros
 

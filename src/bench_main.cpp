@@ -4,7 +4,6 @@
 int main() {
     Harness_Benchmark bench;
 
-    // * casos obrigatorios conforme requisito 7.2
     bench.adicionar_caso({
         "loop_numerico_1e8",
         []() {
