@@ -33,6 +33,7 @@ set(JIT_SOURCES
     src/compilador_jit.cpp
     src/interpretador_fallback.cpp
     src/harness_benchmark.cpp
+    src/alocador_registradores.cpp
 )
 
 add_library(lua_jit_lib STATIC ${JIT_SOURCES})

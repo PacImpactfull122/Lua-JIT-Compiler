@@ -1,4 +1,5 @@
 #include "gerador_codigo.h"
+#include "alocador_registradores.h"
 #include <cstring>
 #include <cmath>
 
@@ -467,4 +468,55 @@ size_t Gerador_Codigo::gerar(const PrototipoDecodificado& proto,
     emitir_return0(buffer, pos);
 
     return (pos <= capacidade) ? pos : 0;
+}
+
+size_t Gerador_Codigo::gerar_com_alocacao(const PrototipoDecodificado& proto,
+                                           uint8_t* buffer,
+                                           size_t   capacidade) {
+    std::vector<uint8_t> leituras;
+    std::vector<uint8_t> escritas;
+
+    for (size_t i = 0; i < proto.instrucoes.size(); i++) {
+        const Instrucao& inst = proto.instrucoes[i];
+        switch (inst.opcode) {
+            case OP_ADD: case OP_SUB: case OP_MUL: case OP_DIV:
+            case OP_MOD: case OP_IDIV:
+                leituras.push_back(inst.b);
+                leituras.push_back(inst.c);
+                escritas.push_back(inst.a);
+                break;
+            case OP_UNM: case OP_MOVE:
+                leituras.push_back(inst.b);
+                escritas.push_back(inst.a);
+                break;
+            case OP_LOADK: case OP_LOADI: case OP_LOADF:
+                escritas.push_back(inst.a);
+                break;
+            case OP_FORPREP:
+                leituras.push_back(inst.a);
+                leituras.push_back(inst.a + 2);
+                escritas.push_back(inst.a);
+                break;
+            case OP_FORLOOP:
+                leituras.push_back(inst.a);
+                leituras.push_back(inst.a + 1);
+                escritas.push_back(inst.a);
+                break;
+            default:
+                break;
+        }
+    }
+
+    std::vector<uint8_t> mapa_fisico;
+    std::vector<bool> em_pilha;
+    int n_spills = aloc_reg_alocar(leituras, escritas, 8, mapa_fisico, em_pilha);
+
+    mapa_aloc_.clear();
+    spill_aloc_.clear();
+    for (size_t i = 0; i < mapa_fisico.size(); i++) {
+        mapa_aloc_[static_cast<uint8_t>(i)] = mapa_fisico[i];
+        spill_aloc_[static_cast<uint8_t>(i)] = em_pilha[i];
+    }
+
+    return gerar(proto, buffer, capacidade);
 }

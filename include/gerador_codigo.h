@@ -1,12 +1,17 @@
 #pragma once
 
 #include "tipos.h"
+#include <unordered_map>
 
 class Gerador_Codigo {
 public:
     size_t gerar(const PrototipoDecodificado& proto,
                  uint8_t* buffer,
                  size_t   capacidade);
+
+    size_t gerar_com_alocacao(const PrototipoDecodificado& proto,
+                               uint8_t* buffer,
+                               size_t   capacidade);
 
 private:
     void emitir_prologo(uint8_t* buf, size_t& pos);
@@ -44,15 +49,15 @@ private:
 
     void emitir_chamada_fallback(uint8_t* buf, size_t& pos, const Instrucao& inst);
 
-    // * helpers de emissao de bytes
     void emitir_byte(uint8_t* buf, size_t& pos, uint8_t b);
     void emitir_u32(uint8_t* buf, size_t& pos, uint32_t v);
     void emitir_u64(uint8_t* buf, size_t& pos, uint64_t v);
     void emitir_i32(uint8_t* buf, size_t& pos, int32_t v);
 
-    // * carrega xmm[reg] ou spill da pilha
     void carregar_xmm(uint8_t* buf, size_t& pos, uint8_t xmm_dst, uint8_t reg_lua);
     void salvar_xmm(uint8_t* buf, size_t& pos, uint8_t reg_lua, uint8_t xmm_src);
 
     size_t capacidade_max_ = 0;
+    std::unordered_map<uint8_t, uint8_t> mapa_aloc_;
+    std::unordered_map<uint8_t, bool> spill_aloc_;
 };
